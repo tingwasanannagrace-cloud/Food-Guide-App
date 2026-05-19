@@ -1,0 +1,175 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* ================= BACKGROUND ================= */
+ion-content {
+  --background: url('/assets/images/vegetables-background-illustration_832479-18691.png') no-repeat center center / cover;
+  --overflow: auto;
+}
+
+/* dark overlay */
+ion-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 250, 245, 0.85);
+  z-index: 0;
+}
+
+/* ================= LOGIN CONTAINER ================= */
+.login-container {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-height: 100dvh; /* IMPORTANT FIX (mobile safe height) */
+  padding: 20px;
+  text-align: center;
+
+  /* NO JUMP FEEL */
+  transition: transform 0.25s ease;
+}
+
+/* ================= HEADER ================= */
+.header-section {
+  margin-bottom: 30px;
+  width: 100%;
+
+  .main-logo {
+    width: 100px;
+    height: auto;
+  }
+
+  h1 {
+    font-weight: 800;
+    color: #4a3225;
+    margin-top: 10px;
+    font-size: 28px;
+  }
+
+  p {
+    color: #8c7e76;
+    font-size: 15px;
+  }
+}
+
+/* ================= INPUT SECTION ================= */
+.input-section {
+  width: 100%;
+  max-width: 320px;
+
+  .custom-input {
+    --background: #ffffff;
+    --border-radius: 15px;
+    --padding-start: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+    display: flex;
+    align-items: center;
+    overflow: visible;
+
+    ion-input {
+      --color: #4a3225;
+      font-weight: 500;
+      --padding-end: 45px;
+    }
+
+    ion-icon[slot="start"] {
+      color: #f7941d;
+      font-size: 20px;
+    }
+
+    .eye-button {
+      --color: #f7941d;
+      position: absolute;
+      right: 5px;
+      z-index: 10;
+      height: 100%;
+      margin: 0;
+      --padding-start: 8px;
+      --padding-end: 8px;
+
+      ion-icon {
+        font-size: 24px;
+      }
+    }
+  }
+}
+
+/* ================= LOGIN BUTTON ================= */
+.login-button {
+  --background: #f7941d;
+  --color: #ffffff;
+  --border-radius: 15px;
+
+  height: 55px;
+  width: 100%;
+  max-width: 320px;
+
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* ================= SIGNUP TEXT ================= */
+.signup-text {
+  margin-top: 25px;
+  color: #4a3225;
+
+  .signup-link {
+    color: #f7941d;
+    font-weight: bold;
+    cursor: pointer;
+  }
+}
+
+/* ================= BOTTOM IMAGE ================= */
+.bottom-image {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 65%;
+  z-index: -1;
+  pointer-events: none;
+
+  img {
+    display: block;
+    width: 100%;
+    opacity: 0.8;
+  }
+}
+
+/* ================= KEYBOARD SMOOTH FIX ================= */
+ion-content::part(scroll) {
+  scroll-behavior: smooth;
+}/* DUGANG STYLING PARA SA FORGOT LINK */
+.forgot-link-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 10px;
+  margin-top: -5px;
+  margin-bottom: 20px;
+
+  .forgot-text {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 600;
+    cursor: pointer;
+    
+    &:active {
+      color: #ffc107; // Mo-yellow kung pisliton
+    }
+  }
+}
+
+/* Siguradoha nga naa pud ni para sa signup-link nimo */
+.signup-link {
+  color: #ffc107;
+  font-weight: bold;
+  cursor: pointer;
+}

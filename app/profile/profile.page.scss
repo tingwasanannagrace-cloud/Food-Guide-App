@@ -1,0 +1,172 @@
+:host {
+  --bg-cream: #fdf6ed;
+  --accent-orange: #ffc107;
+  --text-dark: #4a3225;
+}
+
+ion-content {
+  --background: var(--bg-cream);
+}
+
+/* ================= PROFILE HEADER ================= */
+.profile-header {
+  background-color: var(--accent-orange);
+  padding: 40px 20px 30px;
+  text-align: center;
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  .avatar-wrapper {
+    position: relative; 
+    width: 140px; 
+    height: 140px; 
+    margin: 0 auto;
+
+    .avatar-circle {
+      width: 100%; 
+      height: 100%; 
+      border-radius: 50%; 
+      overflow: hidden;
+      border: 4px solid #fff; 
+      background: #fff;
+      
+      img { 
+        width: 100%; 
+        height: 100%; 
+        object-fit: cover; 
+      }
+    }
+
+    .camera-icon {
+      position: absolute; 
+      bottom: 5px; 
+      right: 5px; 
+      background: #f7941d;
+      color: #fff; 
+      border-radius: 50%; 
+      width: 38px; 
+      height: 38px;
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      border: 3px solid #fff;
+    }
+  }
+
+  .user-details h1 { 
+    font-weight: 800; 
+    font-size: 1.5rem; 
+    color: var(--text-dark); 
+    margin-top: 15px;
+  }
+  
+  .user-details p { 
+    font-size: 1rem; 
+    color: #614a3d; 
+    font-weight: 600; 
+  }
+}
+
+.content-container { 
+  padding: 25px 20px 100px; 
+}
+
+/* ================= SETTINGS CARD DESIGN ================= */
+.info-card {
+  --background: #fff; 
+  border-radius: 15px; 
+  margin: 10px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+  border: none;
+
+  .settings-content {
+    padding: 15px 20px;
+    
+    .settings-header-inner {
+      display: flex;
+      align-items: center;
+
+      .settings-icon-left {
+        font-size: 24px;
+        margin-right: 15px;
+        color: var(--accent-orange);
+      }
+
+      .label-title {
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--text-dark);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}
+
+/* ================= LOGOUT BUTTON DESIGN (CSS FIX) ================= */
+/* Gihimo nato kining parehas og porma sa card gamit ang CSS */
+.logout-button {
+  --background: #fff;
+  --border-radius: 15px;
+  --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --border-style: none;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  height: 60px;
+  margin: 15px 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 16px;
+
+  /* Force black color sa text ug icon */
+  color: #000 !important;
+
+  ion-icon {
+    font-size: 24px;
+    margin-right: 10px;
+    color: #000 !important; /* Pugson gyud pag-black ang icon */
+  }
+
+  /* Target sa shadow DOM aron mawala ang default blue/red color sa Ionic */
+  &::part(native) {
+    color: #000 !important;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    justify-content: flex-start;
+  }
+}
+
+/* ================= TAB BAR DESIGN ================= */
+ion-tab-bar {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  height: 70px;
+  border-radius: 30px;
+  --background: #ffffff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  z-index: 9999 !important;
+  border: none;
+}
+
+ion-tab-button {
+  --color: #8c7e76;
+  --color-selected: #ff8c00;
+
+  ion-icon {
+    font-size: 26px !important;
+  }
+
+  ion-label {
+    font-size: 10px;
+    font-weight: 600;
+  }
+}
+
+.tab-selected {
+  ion-icon, ion-label {
+    color: #ff8c00 !important;
+  }
+}

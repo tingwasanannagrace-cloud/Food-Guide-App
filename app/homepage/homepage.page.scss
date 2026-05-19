@@ -1,0 +1,227 @@
+:host {
+  --bg-orange: #FFC04D;
+  --bg-cream: #FFF9F1;
+  --text-dark: #1a1a1a;
+  --accent-orange: #d35400;
+}
+
+ion-content { 
+  --background: var(--bg-orange); 
+}
+
+/* ================= HEADER ================= */
+.header-container {
+  background-color: var(--bg-orange);
+  padding: 40px 20px 60px 20px;
+  position: relative;
+  z-index: 1;
+
+  .user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .text {
+      h1 { font-size: 26px; font-weight: 800; margin: 0; color: var(--text-dark); }
+      p { margin: 5px 0 0 0; color: #4a4a4a; font-size: 15px; }
+    }
+
+    .profile-icon { font-size: 40px; color: var(--text-dark); }
+  }
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+  background-color: var(--bg-cream);
+  border-radius: 35px 35px 0 0;
+  margin-top: -35px;
+  padding: 25px 20px;
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+
+/* ================= SEARCH BAR FIX (TEXT COLOR ADDED) ================= */
+.custom-search {
+  --background: #ffffff;
+  --border-radius: 15px;
+  --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+  
+  /* Mao kini ang nag-fix sa color sa letter inig type */
+  --color: #000000 !important; 
+  --placeholder-color: #666666;
+  --icon-color: #000000;
+
+  position: relative;
+  z-index: 9999;
+}
+
+/* Siguroon nga itom ang input text maskin naay shadow DOM */
+ion-searchbar {
+  pointer-events: auto;
+  color: #000000 !important;
+}
+
+/* ================= SECTION HEADER ================= */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 15px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-dark);
+  }
+
+  .view-all {
+    color: var(--accent-orange);
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+/* ================= CATEGORY CARDS ================= */
+.category-card {
+  border-radius: 20px;
+  padding: 8px 6px; 
+  text-align: center;
+  height: 85%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  &:active { transform: scale(0.95); }
+
+  img { 
+    width: 125%;
+    height: 170px;
+    object-fit: cover; 
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    display: block;
+    margin: 0 auto;
+  }
+
+  p { 
+    margin: 6px 0 0 0; 
+    font-weight: 800; 
+    font-size: 13px; 
+    color: white; 
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  &.meals { background-color: #c08c3f; }
+  &.drinks { background-color: #949731; }
+  &.desserts { background-color: #FF8A65; }
+}
+
+/* ================= GRID SPACING ================= */
+ion-col {
+  padding: 8px;
+}
+
+/* ================= ACTION CARDS ================= */
+.action-card {
+  display: flex;
+  align-items: center;
+  padding: 18px;
+  border-radius: 10px;
+  margin: 15px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+
+  .icon-box {
+    font-size: 26px;
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    margin-right: 15px;
+  }
+
+  .action-text {
+    flex: 1;
+    h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  }
+
+  &.yellow-card { background-color: #FFE0B2; }
+  &.red-card { background-color: #FFCDD2; }
+}
+
+/* ================= FAVORITES ONLY FIX ================= */
+.action-card.red-card {
+  padding: 10px 14px;
+  margin-top: -5px; 
+  margin-bottom: 10px;
+
+  .icon-box {
+    font-size: 20px;
+    padding: 8px;
+  }
+
+  .action-text h3 { font-size: 15px; }
+  .action-text p { font-size: 12px; margin: 2px 0 0; }
+}
+
+/* ================= POPULAR RECIPES ================= */
+.popular-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 10px 5px 25px 5px;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.popular-card {
+  min-width: 150px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+
+  .popular-info {
+    padding: 8px 10px 4px 10px; 
+    background: white;
+
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 0; 
+      padding: 0;
+      text-align: left;
+    }
+  }
+
+  img {
+    height: 100px;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+/* ================= TAB BAR ================= */
+ion-tab-bar {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  height: 70px;
+  border-radius: 30px;
+  --background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+ion-tab-button {
+  --color: #8c7e76;
+  --color-selected: #ff8c00;
+}

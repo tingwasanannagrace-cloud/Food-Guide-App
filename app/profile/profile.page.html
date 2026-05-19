@@ -1,0 +1,89 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline" style="color: black;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title class="ion-text-center" style="color: black; font-weight: bold;">Profile</ion-title>
+    
+    <ion-buttons slot="end">
+      <div style="width: 48px;"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="profile-header">
+    <div class="avatar-wrapper">
+      <div class="avatar-circle">
+        <img [src]="profilePicture" alt="Profile Picture" />
+      </div>
+      <label for="profile-upload" class="camera-icon">
+        <ion-icon name="camera-outline"></ion-icon>
+      </label>
+      <input id="profile-upload" type="file" (change)="onFileSelected($event)" hidden />
+    </div>
+
+    <div class="user-details">
+      <h1 style="color: black; font-weight: bold;">{{ nickname }}</h1>
+      <p style="color: #666;">
+        <ion-icon name="mail-outline" style="vertical-align: middle; margin-right: 5px;"></ion-icon>
+        {{ username }}
+      </p>
+    </div>
+  </div>
+
+  <div class="content-container ion-padding">
+    <ion-card class="info-card" (click)="goToSettings()" button="true" mode="ios">
+      <ion-card-content class="settings-content">
+        <div class="settings-header-inner" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+          <div style="display: flex; align-items: center;">
+            <ion-icon name="settings-outline" color="warning" style="font-size: 24px; margin-right: 15px;"></ion-icon>
+            <span class="label-title" style="font-weight: 600; font-size: 1.1rem; color: #333;">Settings</span>
+          </div>
+          <ion-icon name="chevron-forward-outline" color="medium"></ion-icon>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button expand="block" fill="outline" color="danger" class="logout-button" (click)="onLogout()" style="margin-top: 20px; font-weight: bold;">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Logout
+    </ion-button>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button (click)="navCtrl.navigateRoot('/homepage')">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Home</ion-label>
+    </ion-tab-button>
+    
+    <ion-tab-button (click)="navCtrl.navigateForward('/recipes')">
+      <ion-icon name="book-outline"></ion-icon>
+      <ion-label>Recipes</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button (click)="goToNotifications()" style="position: relative;">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <ion-label>Alerts</ion-label>
+      <ion-badge color="danger" *ngIf="notificationCount > 0" 
+        style="position: absolute; top: 2px; right: 15%; font-size: 10px; border-radius: 50%; min-width: 18px; min-height: 18px; display: flex; align-items: center; justify-content: center; border: 2px solid white;">
+        {{ notificationCount }}
+      </ion-badge>
+    </ion-tab-button>
+    
+    <ion-tab-button (click)="navCtrl.navigateForward('/favorites')">
+      <ion-icon name="heart-outline"></ion-icon>
+      <ion-label>Favorites</ion-label>
+    </ion-tab-button>
+    
+    <ion-tab-button class="tab-selected" style="color: #ffc107;">
+      <ion-icon name="person"></ion-icon>
+      <ion-label>Profile</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

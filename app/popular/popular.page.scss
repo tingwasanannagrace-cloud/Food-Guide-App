@@ -1,0 +1,127 @@
+:host {
+  --bg-cream: #fdf6ed;
+  --accent-orange: #f7941d;
+  --card-white: #ffffff;
+}
+
+ion-toolbar {
+  --background: var(--bg-cream);
+  --border-style: none;
+  font-weight: 700;
+}
+
+ion-content {
+  --background: var(--bg-cream);
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  
+  .view-all {
+    color: var(--accent-orange);
+    font-weight: 800;
+    font-size: 0.9rem;
+    min-width: 70px;
+    text-align: right;
+  }
+}
+
+.category-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 20px; // Gidugangan og padding para dili pilit sa kilid sa screen
+  &::-webkit-scrollbar { display: none; }
+
+  ion-chip {
+    --background: var(--card-white);
+    --color: #222;
+    height: 48px;
+    border-radius: 14px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    
+    /* KINI ANG MOPA-CENTER SA IMONG TEXT */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 25px; // Standard padding sa wala ug tuo
+    text-align: center;
+
+    &.active-chip {
+      --background: var(--accent-orange);
+      --color: #fff;
+      box-shadow: 0 6px 15px rgba(247, 148, 29, 0.2);
+    }
+
+    /* Siguroon nga ang text (label) sa sulod naka-center */
+    ion-label {
+      margin: 0;
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+  }
+}
+
+.recipe-list {
+  padding: 10px 20px 120px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  .recipe-card {
+    background: var(--card-white);
+    border-radius: 28px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+    
+    ion-item {
+      --background: transparent;
+      --border-style: none;
+      --min-height: 110px;
+      
+      ion-thumbnail {
+        --border-radius: 22px;
+        width: 90px;
+        height: 90px;
+        margin: 12px 12px 12px 0;
+      }
+
+      h3 { 
+        font-weight: 800; 
+        font-size: 1.15rem; 
+        color: #222;
+        margin-bottom: 5px;
+      }
+      p { 
+        font-size: 0.88rem; 
+        color: #888; 
+        line-height: 1.4;
+        white-space: normal;
+      }
+    }
+  }
+}
+
+.floating-tab-bar {
+  --background: var(--card-white);
+  height: 75px;
+  margin: 0 20px 20px 20px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  
+  ion-tab-button {
+    --color-selected: var(--accent-orange);
+    ion-badge {
+      position: absolute;
+      top: 4px;
+      right: 20%;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+  }
+}

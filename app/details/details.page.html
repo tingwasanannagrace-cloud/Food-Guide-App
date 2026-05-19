@@ -1,0 +1,76 @@
+<ion-content [fullscreen]="true">
+
+  <!-- HEADER IMAGE -->
+  <div class="header-container" [style.backgroundImage]="'url(' + recipe?.img + ')'">
+    <div class="overlay-buttons">
+      
+      <ion-button fill="clear" (click)="goBack()" class="back-btn">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+
+      <ion-button fill="clear" (click)="toggleFavorite()" class="fav-btn">
+        <ion-icon 
+          slot="icon-only" 
+          [name]="isFav ? 'heart' : 'heart-outline'" 
+          [color]="isFav ? 'danger' : 'dark'">
+        </ion-icon>
+      </ion-button>
+
+    </div>
+  </div>
+
+  <!-- DETAILS -->
+  <div class="details-card">
+
+    <!-- NAME -->
+    <h1 class="recipe-name">{{ recipe?.name }}</h1>
+    
+    <!-- META -->
+    <div class="meta-info">
+      <span class="category-tag">{{ recipe?.category }}</span>
+      <span class="time-info">
+        <ion-icon name="time-outline"></ion-icon> {{ recipe?.time }}
+      </span>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <p class="description">{{ recipe?.info }}</p>
+
+    <!-- INGREDIENTS -->
+    <div class="section">
+      <h3 class="section-title">🧂 Ingredients</h3>
+      <ul class="ingredient-list">
+        <li *ngFor="let ing of recipe?.ingredients">
+          {{ ing }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- PROCEDURE (FIXED: from Steps → Procedure) -->
+    <div class="section">
+      <h3 class="section-title">📖 Procedure</h3>
+      <ol class="steps-list">
+        <li *ngFor="let step of recipe?.steps; let i = index">
+          {{ step }}
+        </li>
+      </ol>
+    </div>
+
+    <!-- BUTTON -->
+    <ion-button 
+      expand="block" 
+      color="warning" 
+      class="add-fav-btn" 
+      (click)="toggleFavorite()">
+      
+      <ion-icon 
+        slot="start" 
+        [name]="isFav ? 'heart' : 'heart-outline'">
+      </ion-icon>
+
+      {{ isFav ? 'Remove from Favorites' : 'Add to Favorites' }}
+    </ion-button>
+
+  </div>
+
+</ion-content>

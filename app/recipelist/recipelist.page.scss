@@ -1,0 +1,117 @@
+:host {
+  --bg-cream: #fdf6ed;
+  --accent-orange: #f7941d;
+  --card-white: #ffffff;
+  --text-main: #222222;
+  --text-muted: #888888;
+}
+
+ion-header ion-toolbar {
+  --background: var(--bg-cream);
+  --color: var(--text-main);
+  --border-style: none;
+  --padding-top: 10px;
+  font-weight: 700;
+  ion-title { font-size: 1.2rem; text-align: center; }
+}
+
+ion-content {
+  --background: var(--bg-cream);
+  .main-container { padding: 10px 20px; }
+}
+
+.category-scroll {
+  display: flex;
+  overflow-x: auto;
+  padding: 5px 20px 20px 20px;
+  gap: 12px;
+  &::-webkit-scrollbar { display: none; }
+  ion-chip {
+    --background: var(--card-white);
+    --color: var(--text-main);
+    height: 44px;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    &.active-chip { 
+      --background: var(--accent-orange);
+      --color: #ffffff;
+    }
+  }
+}
+
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 20px 120px 20px;
+  .recipe-card {
+    background: var(--card-white);
+    border-radius: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    ion-item {
+      --background: transparent;
+      --min-height: 100px;
+      ion-thumbnail { --border-radius: 18px; width: 80px; height: 80px; }
+      h3 { font-weight: 800; font-size: 1.1rem; color: var(--text-main); }
+      p { font-size: 0.88rem; color: var(--text-muted); }
+    }
+  }
+}
+
+// FIXED FLOATING TAB BAR
+ion-footer {
+  background: var(--bg-cream); // Siguradong dili maitom ang background
+}
+
+.floating-tab-bar {
+  --background: var(--card-white);
+  --border-style: none;
+  height: 75px;
+  margin: 0 20px 20px 20px; // Floating effect
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  ion-tab-button {
+    --color: #bbbbbb;
+    --color-selected: var(--accent-orange);
+    
+    ion-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    &.tab-selected {
+      --color: var(--accent-orange);
+    }
+  }
+}
+
+// Notification Badge Style
+.notif-button {
+  position: relative;
+  ion-badge {
+    position: absolute;
+    top: 8px;
+    right: 22%;
+    font-size: 10px;
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--card-white);
+    padding: 0;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  ion-icon { font-size: 64px; opacity: 0.3; }
+  p { font-weight: 600; font-size: 1.1rem; }
+}

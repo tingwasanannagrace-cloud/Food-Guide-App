@@ -1,0 +1,130 @@
+ion-content {
+  // Imong background image
+  --background: url('/assets/images/vegetables-background-illustration_832479-18691.png') no-repeat center center / cover; 
+}
+
+.forgot-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+  height: 100%;
+  padding: 30px;
+  position: relative; 
+
+  .back-btn-absolute {
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    z-index: 10;
+    --padding-start: 0;
+    ion-icon {
+      color: #000;
+      font-size: 1.5rem;
+    }
+  }
+
+  .header-section {
+    text-align: center;
+    margin-top: 60px; 
+    margin-bottom: 40px;
+
+    .logo-wrapper {
+      margin-bottom: 20px;
+      .main-logo {
+        width: 120px;
+        height: auto;
+      }
+    }
+
+    h1 {
+      font-size: 1.6rem; 
+      font-weight: 800;
+      color: #333;
+      margin: 0;
+    }
+
+    p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+  }
+
+  .input-section {
+    margin-bottom: 20px;
+
+    .custom-input {
+      --background: #fff;
+      --border-radius: 15px;
+      --padding-start: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eee;
+
+      ion-icon {
+        color: #ffc107;
+        font-size: 1.3rem;
+      }
+
+      ion-input {
+        --padding-start: 10px;
+        font-size: 1rem;
+        --color: #000000 !important; 
+        color: #000000 !important;
+      }
+    }
+  }
+
+  .button-section {
+    .reset-button {
+      --background: #ffc107;
+      --color: #000;
+      --border-radius: 15px;
+      --box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+      font-weight: 700;
+      height: 55px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .login-text {
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      font-size: 0.95rem;
+
+      .login-link {
+        color: #13120e;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+/** * DINHI ANG STYLING SA ALERT MESSAGE (CREAM BG & BLACK TEXT)
+ * I-butang ni sa ubos sa imong scss file o sa global.scss
+ */
+body {
+  --ion-overlay-background-color: #fffdd0; // Cream background
+}
+
+.custom-alert {
+  --background: #fffdd0; // Cream background
+  
+  .alert-head {
+    .alert-title {
+      color: #000000 !important; // Black title
+      font-weight: 800;
+    }
+  }
+
+  .alert-message {
+    color: #000000 !important; // Black message text
+  }
+
+  .alert-button {
+    color: #ffc107 !important; // Yellow/Gold button text
+    font-weight: bold;
+  }
+}

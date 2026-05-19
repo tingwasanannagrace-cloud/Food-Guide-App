@@ -1,0 +1,86 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline" style="color: black;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: black; font-weight: 800;">Featured Recipes</ion-title>
+    <ion-buttons slot="end">
+      <div style="width: 48px;"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="main-container">
+    
+    <div class="category-header">
+      <div class="category-scroll ion-padding-horizontal">
+        <ion-chip [class.active-chip]="selectedCategory === 'All'" (click)="setCategory('All')">All</ion-chip>
+        <ion-chip [class.active-chip]="selectedCategory === 'Meals'" (click)="setCategory('Meals')">Meals</ion-chip>
+        <ion-chip [class.active-chip]="selectedCategory === 'Drinks'" (click)="setCategory('Drinks')">Drinks</ion-chip>
+        <ion-chip [class.active-chip]="selectedCategory === 'Desserts'" (click)="setCategory('Desserts')">Desserts</ion-chip>
+      </div>
+    </div>
+
+    <div class="recipe-list ion-padding">
+      <div class="recipe-card" *ngFor="let recipe of filteredRecipes" (click)="viewRecipe(recipe.id)" style="cursor: pointer;">
+        <ion-item lines="none" class="recipe-item">
+          <ion-thumbnail slot="start" class="recipe-thumb">
+            <img [src]="recipe.img" [alt]="recipe.name" />
+          </ion-thumbnail>
+          
+          <ion-label>
+            <h3 class="recipe-title" style="font-weight: 700;">{{ recipe.name }}</h3>
+            <p class="recipe-desc">{{ recipe.desc }}</p>
+          </ion-label>
+
+          <ion-button slot="end" fill="clear" (click)="toggleFavorite($event, recipe)">
+            <ion-icon 
+              slot="icon-only" 
+              [name]="isFavorite(recipe.id) ? 'heart' : 'heart-outline'"
+              [color]="isFavorite(recipe.id) ? 'danger' : 'medium'">
+            </ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+    </div>
+
+    <div *ngIf="filteredRecipes.length === 0" class="empty-state ion-text-center">
+      <ion-icon name="search-outline" style="font-size: 48px; color: #ccc;"></ion-icon>
+      <p>No recipes found in this category.</p>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-tab-bar slot="bottom" class="floating-tab-bar">
+    <ion-tab-button (click)="navCtrl.navigateRoot('/homepage')">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Home</ion-label>
+    </ion-tab-button>
+    
+    <ion-tab-button (click)="navCtrl.navigateRoot('/recipes')">
+      <ion-icon name="book-outline"></ion-icon>
+      <ion-label>Recipes</ion-label>
+    </ion-tab-button>
+    
+    <ion-tab-button (click)="goToNotifications()" class="notif-button">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <ion-label>Alerts</ion-label>
+      <ion-badge color="danger" *ngIf="notificationCount > 0">{{ notificationCount }}</ion-badge>
+    </ion-tab-button>
+
+    <ion-tab-button (click)="navCtrl.navigateForward('/favorites')">
+      <ion-icon name="heart-outline"></ion-icon>
+      <ion-label>Favorites</ion-label>
+    </ion-tab-button>
+    
+    <ion-tab-button (click)="navCtrl.navigateForward('/profile')">
+      <ion-icon name="person-outline"></ion-icon>
+      <ion-label>Profile</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

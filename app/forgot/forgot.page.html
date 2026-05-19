@@ -1,0 +1,37 @@
+<ion-content [fullscreen]="true">
+  <div class="forgot-container">
+    
+    <ion-button class="back-btn-absolute" (click)="goBack()" fill="clear">
+      <ion-icon slot="icon-only" name="arrow-back-outline" style="color: black;"></ion-icon>
+    </ion-button>
+
+    <div class="header-section">
+      <div class="logo-wrapper">
+        <img src="assets/images/logo1.PNG" class="main-logo">
+      </div>
+      <h1>Recover Account</h1>
+      <p>Enter your username to retrieve your password.</p>
+    </div>
+
+    <div class="input-section">
+      <ion-item lines="none" class="custom-input">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input 
+          type="text" 
+          placeholder="Username" 
+          [(ngModel)]="username">
+        </ion-input>
+      </ion-item>
+    </div>
+
+    <div class="button-section">
+      <ion-button expand="block" class="reset-button" (click)="handleReset()">
+        RETRIEVE PASSWORD
+      </ion-button>
+      
+      <p class="login-text">
+        Remembered your password? <span class="login-link" (click)="goBack()">Login</span>
+      </p>
+    </div>
+  </div>
+</ion-content>

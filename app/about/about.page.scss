@@ -1,0 +1,87 @@
+.main-container {
+  background-color: #fffaf0; /* Cream background */
+  min-height: 100%;
+  padding: 16px;
+}
+
+.custom-card {
+  background: #fffdfa; 
+  border: 1px solid #f5e6cc; 
+  border-radius: 20px;
+  margin-bottom: 15px; /* Gi-gamayan ang margin para compact */
+  padding: 18px; /* Standardized padding para same size tanan */
+  box-shadow: 0 8px 20px rgba(210, 180, 140, 0.15); 
+}
+
+/* Base Icon Size para sa headers */
+ion-icon {
+  font-size: 22px !important;
+  min-width: 22px;
+}
+
+/* Header Section */
+.header-card {
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    .app-logo { width: 65px; height: 65px; }
+    h2 { margin: 0; font-weight: 800; color: #333; }
+    p { font-size: 0.8rem; color: #666; margin-top: 4px; }
+    .version-badge { color: black; font-weight: bold; border-radius: 8px; }
+  }
+}
+
+/* Circular Icons sa Card Headers */
+.icon-circle {
+  background: #fff5e6;
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  h3 { margin: 0; font-size: 1rem; font-weight: 700; color: #2d3436; }
+}
+
+.info-card p {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Contact Us Row Styling */
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+
+  ion-icon {
+    font-size: 18px !important; /* Gamay ra nga icon para sa contact details */
+    min-width: 18px;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: #444;
+    font-weight: 500;
+  }
+}
+
+/* Footer */
+.footer-note {
+  text-align: center;
+  padding: 20px 0 40px;
+  .footer-logo { width: 35px; opacity: 0.4; margin-bottom: 10px; }
+  h3 { font-size: 0.95rem; color: #555; margin: 0; }
+}

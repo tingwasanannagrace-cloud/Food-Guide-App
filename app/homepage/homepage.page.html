@@ -1,0 +1,120 @@
+<ion-content [fullscreen]="true" class="page-content">
+
+  <div class="header-container">
+    <div class="user-info">
+      <div class="text">
+        <h1>Welcome, {{ userName }}! 👋</h1>
+        <p>What do you want to cook today?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <ion-searchbar
+      placeholder="Search recipes..."
+      class="custom-search"
+      [(ngModel)]="searchQuery"
+      (ionInput)="onSearchChange($event)"
+      (click)="goToResultPage()"
+      [debounce]="250">
+    </ion-searchbar>
+
+    <div class="section-header">
+      <h2>Categories</h2>
+      <span class="view-all" (click)="goToRecipes('All')">View all</span>
+    </div>
+
+    <ion-grid class="ion-no-padding">
+      <ion-row>
+        <ion-col size="4">
+          <div class="category-card meals" (click)="goToRecipes('Meals')">
+            <img src="assets/images/chicken-adobo.png" />
+            <p>Meals</p>
+          </div>
+        </ion-col>
+
+        <ion-col size="4">
+          <div class="category-card drinks" (click)="goToRecipes('Drinks')">
+            <img src="assets/images/OIP.png" />
+            <p>Drinks</p>
+          </div>
+        </ion-col>
+
+        <ion-col size="4">
+          <div class="category-card desserts" (click)="goToRecipes('Desserts')">
+            <img src="assets/images/9f6efb7a69c2c72d69da80df31bf1a56--halo--filipino-food.jpg" />
+            <p>Desserts</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="action-card red-card" (click)="goToFavorites()">
+      <div class="icon-box">❤️</div>
+      <div class="action-text">
+        <h3>Favorites</h3>
+        <p>Your saved recipes</p>
+      </div>
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="section-header">
+      <h2>Featured Recipes</h2>
+      <span class="view-all" (click)="goToPopular('All')">View all</span>
+    </div>
+
+    <div class="popular-scroll">
+      <div class="popular-card" (click)="goToPopular('Meals')">
+        <img src="assets/images/lechon.png" />
+        <div class="popular-info">
+          <h3>Meals</h3>
+        </div>
+      </div>
+
+      <div class="popular-card" (click)="goToPopular('Drinks')">
+        <img src="assets/images/kape.png" />
+        <div class="popular-info">
+          <h3>Drinks</h3>
+        </div>
+      </div>
+
+      <div class="popular-card" (click)="goToPopular('Desserts')">
+        <img src="assets/images/Biko.jpg" />
+        <div class="popular-info">
+          <h3>Desserts</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-tab-bar slot="bottom" class="custom-tab-bar">
+    <ion-tab-button (click)="navCtrl.navigateRoot('/homepage')">
+      <ion-icon name="home" style="color: #ffc107;"></ion-icon>
+      <ion-label style="color: #ffc107;">Home</ion-label>
+    </ion-tab-button>
+    <ion-tab-button (click)="goToRecipes('All')">
+      <ion-icon name="book-outline"></ion-icon>
+      <ion-label>Recipes</ion-label>
+    </ion-tab-button>
+    <ion-tab-button (click)="goToNotifications()" style="position: relative;">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <ion-label>Alerts</ion-label>
+      <ion-badge color="danger" *ngIf="notificationCount > 0" 
+        style="position: absolute; top: 2px; right: 15%; font-size: 10px; border-radius: 50%; min-width: 18px; min-height: 18px; display: flex; align-items: center; justify-content: center; border: 2px solid white;">
+        {{ notificationCount }}
+      </ion-badge>
+    </ion-tab-button>
+    <ion-tab-button (click)="goToFavorites()">
+      <ion-icon name="heart-outline"></ion-icon>
+      <ion-label>Favorites</ion-label>
+    </ion-tab-button>
+    <ion-tab-button (click)="goToProfile()">
+      <ion-icon name="person-outline"></ion-icon>
+      <ion-label>Profile</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

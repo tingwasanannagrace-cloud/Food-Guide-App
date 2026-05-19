@@ -1,0 +1,67 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline" style="color: black;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: black; font-weight: 800;">Results</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="result-container">
+    
+    <div class="search-wrapper">
+      <ion-searchbar 
+        placeholder="Search for recipes..." 
+        [(ngModel)]="searchQuery"
+        (ionInput)="onType($event)"
+        (ionChange)="executeSearch()"
+        class="custom-search"
+        mode="md">
+      </ion-searchbar>
+    </div>
+
+    <!-- GI-FIX: Gigamit ang (mousedown) para ma-detect dayon ang tuplok -->
+    <div class="suggestion-box" *ngIf="showSuggestions && suggestions.length > 0">
+      <div class="suggestion-item" 
+           *ngFor="let s of suggestions" 
+           (mousedown)="selectSuggestion(s)">
+        <ion-icon name="search-outline"></ion-icon>
+        <span>{{ s.name }}</span>
+      </div>
+    </div>
+
+    <div class="result-body" *ngIf="!showSuggestions">
+      <h3 class="section-title" *ngIf="searchQuery && filteredRecipes.length > 0">
+        Found <strong>{{ filteredRecipes.length }}</strong> results
+      </h3>
+      
+      <div class="recipe-grid">
+        <div class="recipe-card" *ngFor="let recipe of filteredRecipes" (click)="goToDetails(recipe.id)">
+          <div class="image-container">
+            <img [src]="recipe.img" alt="{{ recipe.name }}" onerror="this.src='assets/images/placeholder.png'">
+            <div class="favorite-badge" (click)="toggleFavorite(recipe, $event)">
+              <ion-icon [name]="recipe.isFavorite ? 'heart' : 'heart-outline'" 
+                        [style.color]="recipe.isFavorite ? '#ff4d4d' : '#999'"></ion-icon>
+            </div>
+          </div>
+          <div class="card-info">
+            <h3>{{ recipe.name }}</h3>
+            <div class="meta-info">
+              <span><ion-icon name="time-outline"></ion-icon> {{ recipe.time }}</span>
+              <span><ion-icon name="book-outline"></ion-icon> {{ recipe.category }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-result" *ngIf="filteredRecipes.length === 0 && searchQuery !== ''">
+        <div class="empty-state">
+          <p>No recipes found for "<strong>{{ searchQuery }}</strong>"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

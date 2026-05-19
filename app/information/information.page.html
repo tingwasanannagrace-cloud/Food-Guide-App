@@ -1,0 +1,82 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline" style="color: black;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title class="ion-text-center" style="color: black; font-weight: 800;">
+      Edit Profile
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <div style="width: 48px;"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="settings-container ion-padding">
+    
+    <div class="custom-card">
+      <div class="card-content-wrapper">
+        <div class="icon-box">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <div class="text-box">
+          <ion-label position="stacked" style="font-size: 0.75rem; color: #999; font-weight: bold;">NICKNAME</ion-label>
+          <ion-input [(ngModel)]="nickname" placeholder="Enter Nickname" class="custom-input"></ion-input>
+        </div>
+      </div>
+    </div>
+
+    <div class="custom-card">
+      <div class="card-content-wrapper">
+        <div class="icon-box">
+          <ion-icon name="at-outline"></ion-icon>
+        </div>
+        <div class="text-box">
+          <ion-label position="stacked" style="font-size: 0.75rem; color: #999; font-weight: bold;">USERNAME</ion-label>
+          <ion-input [(ngModel)]="username" placeholder="Enter Username" class="custom-input"></ion-input>
+        </div>
+      </div>
+    </div>
+
+    <div class="custom-card">
+      <div class="card-content-wrapper">
+        <div class="icon-box">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+        </div>
+        <div class="text-box">
+          <ion-label position="stacked" style="font-size: 0.75rem; color: #999; font-weight: bold;">PASSWORD</ion-label>
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <ion-input 
+              [type]="passwordType" 
+              [(ngModel)]="password" 
+              placeholder="Enter Password" 
+              class="custom-input"
+              style="flex: 1;">
+            </ion-input>
+            
+            <span 
+              (click)="togglePasswordVisibility()" 
+              style="color: #d35400; font-size: 0.85rem; font-weight: bold; cursor: pointer; margin-left: 10px; min-width: 40px; text-align: right;">
+              {{ toggleText }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; padding: 0 5px;">
+      <p style="text-align: center; color: #666; font-size: 0.8rem; margin-bottom: 15px;">
+        *Updating this will change your login credentials.
+      </p>
+      <ion-button expand="block" color="warning" class="save-btn" (click)="saveInfo()" style="color: black; font-weight: bold;">
+        Save All Changes
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,60 @@
+ion-content {
+  --background: #fdfaf1; // Cream background
+}
+
+.settings-container {
+  padding-top: 20px;
+}
+
+.custom-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+
+  .card-content-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  .icon-box {
+    width: 40px;
+    height: 40px;
+    background: #fff9e6;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+
+    ion-icon {
+      font-size: 20px;
+      color: #ffc107;
+    }
+  }
+
+  .text-box {
+    flex: 1;
+    .custom-input {
+      --padding-start: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #222;
+    }
+  }
+}
+
+.save-btn {
+  --border-radius: 15px;
+  --box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+  font-weight: 800;
+  height: 48px;
+  color: black;
+}
+
+ion-toolbar {
+  --background: #ffc107;
+  --color: #000;
+  ion-title { font-weight: 800 !important; }
+}

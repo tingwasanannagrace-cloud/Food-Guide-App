@@ -1,0 +1,99 @@
+ion-content {
+  --background: #fdfaf1; 
+}
+
+.settings-container {
+  padding: 20px 15px;
+}
+
+.section-title {
+  margin: 10px 5px 15px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #333333 !important; // Explicit dark color
+}
+
+/* CUSTOM CARD DESIGN (CHUNKY STYLE) */
+.info-card {
+  background: #ffffff !important; 
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: block; 
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .icon-box {
+      width: 45px;
+      height: 45px;
+      background: #fff9e6; 
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+
+      ion-icon {
+        font-size: 22px;
+        color: #ffc107 !important; 
+      }
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #222222 !important; // Dark Title
+    }
+  }
+
+  .card-content {
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #444444 !important; // Dark Gray Content
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    strong {
+      color: #ffc107 !important; 
+      font-weight: 700;
+    }
+  }
+}
+
+.version-info {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  p {
+    margin: 2px;
+    font-size: 0.8rem;
+    color: #999999 !important;
+  }
+}
+
+/* TOOLBAR DESIGN */
+ion-toolbar {
+  --background: #ffc107; 
+  --color: #000000; 
+  --border-style: none;
+
+  ion-title {
+    font-weight: 800 !important;
+    font-size: 1.2rem;
+    color: #000000 !important; 
+  }
+}
+
+/* BACK BUTTON */
+ion-button {
+  ion-icon {
+    color: #000000 !important; 
+  }
+}

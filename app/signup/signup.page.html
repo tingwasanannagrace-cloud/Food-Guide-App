@@ -1,0 +1,40 @@
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+  <div class="signup-container">
+    
+    <div class="logo-section">
+      <div class="logo-placeholder">
+        <img src="/assets/images/logo1.PNG">
+      </div>
+      <h2 class="title">CREATE ACCOUNT</h2>
+    </div>
+
+    <div class="form-section">
+      <ion-item lines="outline" class="custom-input">
+        <ion-input type="text" placeholder="Nickname" [(ngModel)]="nickname"></ion-input>
+      </ion-item>
+
+      <ion-item lines="outline" class="custom-input">
+        <ion-input type="text" placeholder="Address" [(ngModel)]="address"></ion-input>
+      </ion-item>
+
+      <ion-item lines="outline" class="custom-input">
+        <ion-input type="text" placeholder="Username (@gmail.com)" [(ngModel)]="username"></ion-input>
+      </ion-item>
+
+      <ion-item lines="outline" class="custom-input">
+        <ion-input type="text" placeholder="Password" [(ngModel)]="password"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="signup-button" (click)="onSignUp()">
+        Sign Up
+      </ion-button>
+    </div>
+
+    <div class="login-link-section"> 
+      <p>Already have an account? 
+        <a (click)="goToLogin()" style="cursor: pointer; color:#efad13; font-weight: bold;">Login</a>
+      </p>
+    </div>
+
+  </div>
+</ion-content>

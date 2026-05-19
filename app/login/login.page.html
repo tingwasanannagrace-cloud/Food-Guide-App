@@ -1,0 +1,37 @@
+<ion-content [fullscreen]="true">
+  <div class="login-container">
+    <div class="header-section">
+      <div class="logo-wrapper">
+        <img src="assets/images/logo1.PNG" class="main-logo">
+      </div>
+      <h1>LutongBayan</h1>
+      <p>Your daily Filipino ulam guide.</p>
+    </div>
+
+    <div class="input-section">
+      <ion-item lines="none" class="custom-input">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input type="text" placeholder="Username" [(ngModel)]="username"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input [type]="passwordType" placeholder="Password" [(ngModel)]="password"></ion-input>
+        <ion-button slot="end" fill="clear" (click)="togglePassword()" class="eye-button">
+          <ion-icon slot="icon-only" [name]="passwordIcon"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <div class="forgot-link-wrapper">
+        <p class="forgot-text" (click)="goToForgot()">Forgot Password?</p>
+      </div>
+    </div>
+
+    <div class="button-section">
+      <ion-button expand="block" class="login-button" (click)="onLogin()">Login</ion-button>
+      <p class="signup-text">
+        Don't have an account? <span class="signup-link" (click)="goToSignUp()">Sign up</span>
+      </p>
+    </div>
+  </div>
+</ion-content>

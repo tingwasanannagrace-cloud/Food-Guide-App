@@ -1,0 +1,103 @@
+ion-content {
+  --background: #fdf6ed; // Cream background
+
+  .main-container {
+    padding: 15px;
+    height: 100%; // Kinahanglan kini para ma-center ang empty state
+  }
+}
+
+/* GI-FIX: Centering para sa "No favorites yet" */
+.empty-favorites {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 60vh; /* I-adjust kini base sa imong gusto nga gitas-on */
+  
+  ion-icon {
+    font-size: 80px;
+    opacity: 0.2;
+    margin-bottom: 15px;
+  }
+  
+  p {
+    color: #888;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  ion-button {
+    --color: #ffc107;
+    font-weight: bold;
+  }
+}
+
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .recipe-card {
+    --background: #ffffff;
+    border-radius: 20px;
+    margin: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    ion-item {
+      --background: transparent;
+      
+      ion-thumbnail {
+        --border-radius: 15px;
+        width: 75px;
+        height: 75px;
+        margin: 10px 0;
+      }
+
+      .recipe-name {
+        font-weight: 800;
+        font-size: 1.15rem;
+        color: #000000 !important;
+        margin-bottom: 4px;
+      }
+
+      .recipe-desc {
+        font-size: 0.85rem;
+        color: #3a3636c9 !important;
+        opacity: 0.6;
+      }
+    }
+  }
+}
+
+/* Header & Tab Bar Styling */
+ion-title {
+  font-weight: 800;
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+  text-align: center;
+}
+
+ion-tab-bar {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  height: 70px;
+  border-radius: 30px;
+  --background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  border: none;
+  z-index: 999;
+}
+
+ion-tab-button {
+  --color: #8c7e76;
+  --color-selected: #ff8c00;
+}
+
+.tab-selected {
+  color: #ff8c00 !important;
+}

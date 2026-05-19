@@ -1,0 +1,207 @@
+/* PAG-SET SA BACKGROUND SA TIBUOK PAGE */
+ion-content {
+  --background: #fdfaf1; 
+}
+
+/* TOOLBAR / HEADER STYLE */
+ion-toolbar {
+  --background: #ffc107; // Yellow/Gold
+  --color: #000000;
+  
+  ion-title {
+    font-weight: 800 !important;
+    color: #000000 !important;
+  }
+
+  ion-buttons ion-button {
+    --color: #000000 !important;
+  }
+}
+
+/* CONTAINER PARA SA SEARCHBAR PARA NAAY SPACE SA KILID */
+.search-container {
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: column; // Para ang suggestion box mosunod sa ubos
+  align-items: center;
+}
+
+/* CUSTOM SEARCHBAR STYLE (Pill Shape) */
+.custom-search {
+  --color: #000000 !important; 
+  --placeholder-color: #999999;
+  --icon-color: #000000;
+  --background: #ffffff !important; // Siguraduhon nga puti
+  
+  /* Border Radius para mahimong lingin (Pill) */
+  --border-radius: 50px !important; 
+  border-radius: 50px !important;
+
+  /* Shadow ug No Border */
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+  
+  width: 100%; 
+  max-width: 450px; 
+  height: 55px;
+  margin-bottom: 5px;
+
+  /* Tangtangon ang default searchbar border sa Ionic */
+  .searchbar-input-container {
+    border: none !important;
+  }
+}
+
+/* SUGGESTION BOX (Mogawas samtang nag-type) */
+.suggestion-box {
+  background: #ffffff;
+  border-radius: 20px;
+  margin: 0 20px 15px 20px; // Match sa search bar padding
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+  z-index: 100;
+  position: relative;
+
+  .suggestion-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+
+    span {
+      color: #000000 !important; 
+      font-weight: 600;
+      flex: 1;
+    }
+
+    ion-icon {
+      color: #ffc107;
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+    
+    &:active {
+      background: #f9f9f9;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+/* RESULTS HEADER (Found X results) */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 10px 25px 15px; 
+  color: #000000 !important; 
+
+  strong {
+    color: #ffc107; // Ang number mahimong yellow
+  }
+}
+
+/* RECIPE GRID & CARDS LAYOUT */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); // Duha ka column
+  gap: 15px;
+  padding: 5px 20px 20px 20px;
+}
+
+.recipe-card {
+  background: #ffffff !important;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  .image-container {
+    position: relative;
+    height: 130px;
+    
+    img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+    }
+
+    .favorite-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      width: 32px; 
+      height: 32px;
+      border-radius: 50%;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+      ion-icon {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .card-info {
+    padding: 12px;
+
+    h3 { 
+      margin: 0; 
+      font-size: 0.95rem; 
+      font-weight: 700; 
+      color: #000000 !important; 
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta-info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+
+      span {
+        font-size: 0.75rem;
+        color: #666666;
+        display: flex;
+        align-items: center;
+
+        ion-icon { 
+          margin-right: 4px; 
+          color: #ffc107;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+/* EMPTY STATE KUNG WALAY RESULTA */
+.no-result {
+  text-align: center;
+  margin-top: 60px;
+  padding: 0 40px;
+
+  .empty-state {
+    p {
+      color: #999999;
+      font-size: 1.1rem;
+      font-weight: 600;
+      
+      strong {
+        color: #333333;
+      }
+    }
+  }
+}

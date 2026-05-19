@@ -1,0 +1,103 @@
+:host {
+  --bg-cream: #fdf6ed;
+  --accent-orange: #f7941d;
+  --card-white: #ffffff;
+  --text-main: #222222;
+  --text-muted: #888888;
+}
+
+ion-header ion-toolbar {
+  --background: var(--bg-cream);
+  --color: var(--text-main);
+  --border-style: none;
+  font-weight: 700;
+}
+
+ion-content {
+  --background: var(--bg-cream);
+  .main-container { 
+    padding: 10px 20px; 
+    padding-bottom: 110px; 
+  }
+}
+
+.category-scroll {
+  display: flex; 
+  padding: 5px 0 20px 0;
+  ion-chip {
+    --background: var(--accent-orange);
+    --color: #ffffff;
+    height: 44px; 
+    border-radius: 12px; 
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(247, 148, 29, 0.2);
+  }
+}
+
+.recipe-list {
+  display: flex; 
+  flex-direction: column; 
+  gap: 15px;
+
+  .recipe-card {
+    background: var(--card-white);
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.04);
+    
+    ion-item {
+      --background: transparent;
+      --min-height: 90px;
+      --padding-start: 15px;
+
+      .notif-icon-wrapper {
+        background: #fff8f0;
+        padding: 12px; 
+        border-radius: 15px;
+        margin-right: 10px;
+        ion-icon { font-size: 26px; }
+      }
+
+      h3 { font-weight: 800; font-size: 1.05rem; color: var(--text-main); margin-bottom: 4px; }
+      p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.4; }
+      small { font-size: 0.75rem; color: #bbb; display: block; margin-top: 5px; }
+    }
+  }
+}
+
+ion-footer {
+  position: fixed; 
+  bottom: 0; 
+  width: 100%; 
+  z-index: 999; 
+  pointer-events: none;
+
+  .tab-bar {
+    pointer-events: auto; 
+    background: var(--card-white);
+    display: flex; 
+    justify-content: space-around; 
+    align-items: center;
+    height: 75px; 
+    margin: 0 20px 20px 20px; 
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    .tab-item {
+      display: flex; 
+      flex-direction: column; 
+      align-items: center;
+      color: #bbbbbb; 
+      flex: 1;
+      ion-icon { font-size: 24px; margin-bottom: 4px; }
+      span { font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    }
+  }
+}
+
+.empty-state {
+  text-align: center; 
+  padding: 100px 20px; 
+  color: var(--text-muted);
+  ion-icon { font-size: 80px; opacity: 0.15; margin-bottom: 15px; }
+  p { font-weight: 600; font-size: 1.1rem; }
+}

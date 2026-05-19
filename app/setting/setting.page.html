@@ -1,0 +1,68 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline" style="color: black;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title class="ion-text-center" style="color: black; font-weight: 800;">
+      Settings
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <div style="width: 48px;"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="settings-container ion-padding">
+    
+    <div class="custom-card" (click)="goToInformation()">
+      <div class="card-content-wrapper">
+        <div class="icon-box">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h2>Profile</h2>
+          <p>Update your information</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-end"></ion-icon>
+      </div>
+    </div>
+
+    <div class="custom-card" (click)="goToAbout()">
+      <div class="card-content-wrapper">
+        <div class="icon-box">
+          <ion-icon name="information-circle-outline"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h2>About</h2>
+          <p>Version and App info</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-end"></ion-icon>
+      </div>
+    </div>
+
+    <div class="custom-card" (click)="goToSupport()">
+      <div class="card-content-wrapper">
+        <div class="icon-box">
+          <ion-icon name="help-circle-outline"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h2>Help</h2>
+          <p>Support and FAQs</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-end"></ion-icon>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; padding: 0 5px;">
+      <ion-button expand="block" color="dark" fill="outline" class="logout-btn" (click)="logout()">
+        Logout
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

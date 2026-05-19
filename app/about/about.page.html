@@ -1,0 +1,71 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline" style="color: black;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: black; font-weight: 800;">About</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="main-container">
+    
+    <div class="custom-card header-card">
+      <div class="logo-section">
+        <img src="assets/images/logo1.PNG" class="app-logo" />
+        <div class="app-info">
+          <h2>LutongBayan App</h2>
+          <ion-badge color="warning" class="version-badge">Version 1.0.0</ion-badge>
+          <p>A mobile app for discovering, learning, and saving delicious Filipino recipes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="custom-card info-card">
+      <div class="card-header">
+        <div class="icon-circle">
+          <ion-icon name="information-circle" color="warning"></ion-icon>
+        </div>
+        <h3>About the App</h3>
+      </div>
+      <p>LutongBayan App is designed to help users explore Filipino cuisine and save their favorite dishes in one place.</p>
+    </div>
+
+    <div class="custom-card info-card">
+      <div class="card-header">
+        <div class="icon-circle">
+          <ion-icon name="mail" color="warning"></ion-icon>
+        </div>
+        <h3>Contact Us</h3>
+      </div>
+      
+      <div class="contact-row">
+        <ion-icon name="at-circle-outline" color="warning"></ion-icon>
+        <p>support@kusinaapp.com</p>
+      </div>
+
+      <div class="contact-row">
+        <ion-icon name="call-outline" color="warning"></ion-icon>
+        <p>+63 912 345 6789</p>
+      </div>
+    </div>
+
+    <div class="custom-card info-card">
+      <div class="card-header">
+        <div class="icon-circle">
+          <ion-icon name="shield-checkmark" color="warning"></ion-icon>
+        </div>
+        <h3>Privacy Policy</h3>
+      </div>
+      <p>All data is saved locally on your device. We do not share your information.</p>
+    </div>
+
+    <div class="footer-note">
+      <img src="assets/images/logo1.PNG" class="footer-logo" />
+      <h3>Thank you for using LutongBayan App!</h3>
+    </div>
+
+  </div>
+</ion-content>
